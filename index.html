@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Курс криптотрейдинга — Профессиональное обучение</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #f1f5f9;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* HEADER */
+        header {
+            padding: 20px 0;
+            background: rgba(15, 23, 42, 0.95);
+            border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin-left: 30px;
+            transition: color 0.3s;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            padding: 80px 0;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.1) 0%, rgba(30, 41, 59, 0.5) 100%);
+            border-bottom: 2px solid rgba(56, 189, 248, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #38bdf8 0%, #22d3ee 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #cbd5e1;
+            margin-bottom: 15px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .highlight {
+            color: #38bdf8;
+            font-weight: 700;
+        }
+
+        .price-tag {
+            font-size: 36px;
+            font-weight: 700;
+            color: #22d3ee;
+            margin: 5px 0 20px 0;
+        }
+
+        .price-old {
+            font-size: 18px;
+            color: rgba(148, 163, 184, 0.6);
+            text-decoration: line-through;
+            margin-bottom: 5px;
+        }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-block;
+            padding: 14px 36px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            margin-top: 20px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #38bdf8 0%, #06b6d4 100%);
+            color: #0f172a;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(56, 189, 248, 0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(56, 189, 248, 0.15);
+            color: #38bdf8;
+            border: 2px solid #38bdf8;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(56, 189, 248, 0.25);
+        }
+
+        /* COURSE STRUCTURE */
+        .course-structure {
+            padding: 80px 0;
+            background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+        }
+
+        .section-title {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 50px;
+            text-align: center;
+            color: #f1f5f9;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .module-card {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(51, 65, 85, 0.5) 100%);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 12px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #38bdf8, #06b6d4);
+        }
+
+        .module-card:hover {
+            border-color: rgba(56, 189, 248, 0.5);
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.15) 0%, rgba(30, 41, 59, 0.8) 100%);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(56, 189, 248, 0.2);
+        }
+
+        .module-number {
+            font-size: 14px;
+            color: #38bdf8;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .module-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #f1f5f9;
+        }
+
+        .module-hours {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.2);
+            color: #38bdf8;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .module-description {
+            color: #cbd5e1;
+            font-size: 14px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .module-lessons {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .lesson-item {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(56, 189, 248, 0.1);
+        }
+
+        .lesson-item:last-child {
+            border-bottom: none;
+        }
+
+        /* BENEFITS SECTION */
+        .benefits {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .benefit-item {
+            text-align: center;
+        }
+
+        .benefit-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .benefit-item h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: #38bdf8;
+        }
+
+        .benefit-item p {
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        /* STATS */
+        .stats {
+            padding: 60px 0;
+            background: rgba(56, 189, 248, 0.05);
+            border-top: 1px solid rgba(56, 189, 248, 0.2);
+            border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item h4 {
+            font-size: 32px;
+            color: #22d3ee;
+            margin-bottom: 8px;
+        }
+
+        .stat-item p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        /* COURSE DETAILS */
+        .course-details {
+            padding: 80px 0;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .details-list {
+            list-style: none;
+        }
+
+        .details-list li {
+            padding: 12px 0;
+            padding-left: 35px;
+            position: relative;
+            color: #cbd5e1;
+            font-size: 15px;
+        }
+
+        .details-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #38bdf8;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .details-image {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.1) 0%, rgba(34, 211, 238, 0.05) 100%);
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            border: 2px solid rgba(56, 189, 248, 0.3);
+        }
+
+        .details-image h3 {
+            color: #22d3ee;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        /* CTA SECTION */
+        .cta-section {
+            padding: 80px 0;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.1) 0%, rgba(34, 211, 238, 0.05) 100%);
+            border: 2px solid rgba(56, 189, 248, 0.3);
+            border-radius: 12px;
+            margin: 60px 0;
+        }
+
+        .cta-section h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: #f1f5f9;
+        }
+
+        .cta-section p {
+            font-size: 18px;
+            color: #cbd5e1;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .price-large {
+            font-size: 48px;
+            font-weight: 700;
+            color: #22d3ee;
+            margin-bottom: 20px;
+        }
+
+        .price-desc {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 40px 0;
+            background: rgba(15, 23, 42, 0.95);
+            border-top: 1px solid rgba(56, 189, 248, 0.2);
+            text-align: center;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            margin: 5% auto;
+            padding: 40px;
+            border: 2px solid rgba(56, 189, 248, 0.3);
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            color: #f1f5f9;
+            position: relative;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #38bdf8;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close:hover {
+            color: #22d3ee;
+        }
+
+        .modal h2 {
+            margin-bottom: 20px;
+            color: #38bdf8;
+        }
+
+        .modal p {
+            margin-bottom: 15px;
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #cbd5e1;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 6px;
+            background: rgba(56, 189, 248, 0.05);
+            color: #f1f5f9;
+            font-size: 14px;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #38bdf8;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .price-tag {
+                font-size: 28px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            nav {
+                display: none;
+            }
+
+            .price-large {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">💎 VINTRADE Education</div>
+                <nav>
+                    <a href="#modules">Программа</a>
+                    <a href="#benefits">Преимущества</a>
+                    <a href="#cta">Купить</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <h1>Профессиональное обучение<br>по трейдингу</h1>
+            <p>От новичка к успешному трейдеру за <span class="highlight">64 часа</span> интенсивного обучения</p>
+            <p>Полная методология + практические стратегии + психология торговли</p>
+            <div class="price-old">₽250.000</div>
+            <div class="price-tag">₽200.000</div>
+            <a href="https://t.me/vinogradov_m?text=Хочу%20на%20обучение" class="btn btn-primary" target="_blank">Присоединиться</a>
+            <a href="#modules" class="btn btn-secondary" onclick="scrollTo('modules'); return false;">Смотреть программу</a>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h4>64</h4>
+                    <p>часа обучения</p>
+                </div>
+                <div class="stat-item">
+                    <h4>6</h4>
+                    <p>модулей</p>
+                </div>
+                <div class="stat-item">
+                    <h4>28</h4>
+                    <p>занятий</p>
+                </div>
+                <div class="stat-item">
+                    <h4>100%</h4>
+                    <p>практики</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COURSE STRUCTURE -->
+    <section class="course-structure" id="modules">
+        <div class="container">
+            <h2 class="section-title">Структура курса</h2>
+            <div class="modules-grid">
+                <!-- Module 1 -->
+                <div class="module-card">
+                    <div class="module-number">Модуль 1</div>
+                    <h3 class="module-title">Введение в крипто</h3>
+                    <span class="module-hours">8 часов</span>
+                    <p class="module-description">Основные понятия, биржи, безопасность и настройка рабочего места.</p>
+                    <div class="module-lessons">
+                        <div class="lesson-item">✓ Что такое криптовалюты и блокчейн</div>
+                        <div class="lesson-item">✓ Криптобиржи и торговые инструменты</div>
+                        <div class="lesson-item">✓ Безопасность (2FA, холодные кошельки)</div>
+                        <div class="lesson-item">✓ Настройка TradingView</div>
+                    </div>
+                </div>
+
+                <!-- Module 2 -->
+                <div class="module-card">
+                    <div class="module-number">Модуль 2</div>
+                    <h3 class="module-title">Технический анализ</h3>
+                    <span class="module-hours">16 часов</span>
+                    <p class="module-description">Графики, свечные паттерны, индикаторы и практика на демо-счёте.</p>
+                    <div class="module-lessons">
+                        <div class="lesson-item">✓ Графики и ценовые движения</div>
+                        <div class="lesson-item">✓ Свечные паттерны</div>
+                        <div class="lesson-item">✓ Индикаторы (MA, MACD, RSI и пр.)</div>
+                        <div class="lesson-item">✓ Практика на демо-счёте</div>
+                    </div>
+                </div>
+
+                <!-- Module 3 -->
+                <div class="module-card">
+                    <div class="module-number">Модуль 3</div>
+                    <h3 class="module-title">Фундаментальный анализ</h3>
+                    <span class="module-hours">8 часов</span>
+                    <p class="module-description">Ончейн-метрики, новости, анализ проектов и макроэкономика.</p>
+                    <div class="module-lessons">
+                        <div class="lesson-item">✓ Ончейн-аналитика</div>
+                        <div class="lesson-item">✓ Новости и события</div>
+                        <div class="lesson-item">✓ Анализ проектов</div>
+                        <div class="lesson-item">✓ Макроэкономика</div>
+                    </div>
+                </div>
+
+                <!-- Module 4 -->
+                <div class="module-card">
+                    <div class="module-number">Модуль 4</div>
+                    <h3 class="module-title">Торговые стратегии</h3>
+                    <span class="module-hours">16 часов</span>
+                    <p class="module-description">Скальпинг, свинг-трейдинг, HODL и алгоритмические боты.</p>
+                    <div class="module-lessons">
+                        <div class="lesson-item">✓ Дневной трейдинг (scalping)</div>
+                        <div class="lesson-item">✓ Свинг-трейдинг</div>
+                        <div class="lesson-item">✓ Долгосрочные инвестиции</div>
+                        <div class="lesson-item">✓ Алгоритмические боты</div>
+                    </div>
+                </div>
+
+                <!-- Module 5 -->
+                <div class="module-card">
+                    <div class="module-number">Модуль 5</div>
+                    <h3 class="module-title">Психология трейдера</h3>
+                    <span class="module-hours">8 часов</span>
+                    <p class="module-description">Управление эмоциями, мани-менеджмент и ведение торгового журнала.</p>
+                    <div class="module-lessons">
+                        <div class="lesson-item">✓ Психологические ловушки (FOMO, жадность)</div>
+                        <div class="lesson-item">✓ Мани-менеджмент</div>
+                        <div class="lesson-item">✓ Торговый журнал</div>
+                        <div class="lesson-item">✓ План выхода из просадки</div>
+                    </div>
+                </div>
+
+                <!-- Module 6 -->
+                <div class="module-card">
+                    <div class="module-number">Модуль 6</div>
+                    <h3 class="module-title">Итоговый проект</h3>
+                    <span class="module-hours">8 часов</span>
+                    <p class="module-description">Разработка торгового плана, бэктестинг и защита проекта.</p>
+                    <div class="module-lessons">
+                        <div class="lesson-item">✓ Разработка торгового плана</div>
+                        <div class="lesson-item">✓ Выбор стратегии</div>
+                        <div class="lesson-item">✓ Тестирование на счёте</div>
+                        <div class="lesson-item">✓ Защита проекта</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFITS SECTION -->
+    <section class="benefits" id="benefits">
+        <div class="container">
+            <h2 class="section-title">Что вы получите</h2>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-icon">📚</div>
+                    <h3>Полный курс</h3>
+                    <p>Структурированное обучение от основ до продвинутых техник</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">💡</div>
+                    <h3>Практические стратегии</h3>
+                    <p>Готовые торговые стратегии, проверенные на реальных данных</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">📈</div>
+                    <h3>Технический анализ</h3>
+                    <p>Глубокое изучение индикаторов, паттернов и графического анализа</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">🔍</div>
+                    <h3>Фундаментальный анализ</h3>
+                    <p>Ончейн-метрики, анализ проектов и макроэкономические факторы</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">🧠</div>
+                    <h3>Психология торговли</h3>
+                    <p>Управление эмоциями, мани-менеджмент и дисциплина</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">🤝</div>
+                    <h3>Личное сопровождение</h3>
+                    <p>Я сопровождаю вас на всём пути обучения и помогаю решать любые вопросы</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">👨‍🏫</div>
+                    <h3>Личные уроки</h3>
+                    <p>Каждое занятие я провожу лично и индивидуально с каждым учеником</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">📹</div>
+                    <h3>Запись уроков</h3>
+                    <p>После каждого урока я формирую запись и отправляю её ученику</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COURSE DETAILS -->
+    <section class="course-details">
+        <div class="container">
+            <div class="details-grid">
+                <div>
+                    <h3 style="font-size: 28px; margin-bottom: 30px; color: #38bdf8;">Курс включает</h3>
+                    <ul class="details-list">
+                        <li>28 занятий — личное обучение с преподавателем</li>
+                        <li>Записи каждого урока для повторения материала</li>
+                        <li>Практические задания и кейсы</li>
+                        <li>Доступ к закрытому сообществу</li>
+                        <li>Индивидуальная поддержка в telegram</li>
+                        <li>Пожизненный доступ к материалам</li>
+                        <li>Шаблоны торговых журналов</li>
+                        <li>Наборы индикаторов для TradingView</li>
+                        <li>Список лучших криптобирж</li>
+                        <li>Чек-листы для каждого модуля</li>
+                    </ul>
+                </div>
+                <div class="details-image">
+                    <h3>Начните прямо сейчас</h3>
+                    <p style="color: #cbd5e1; margin-bottom: 30px;">Доступ откроется сразу после оплаты</p>
+                    <div style="font-size: 48px; margin: 30px 0;">🚀</div>
+                    <p style="color: #94a3b8; font-size: 13px;">Начните свой путь к финансовой независимости прямо сейчас</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta-section" id="cta">
+        <div class="container">
+            <h2>Готовы стать профессиональным трейдером?</h2>
+            <p>Присоединяйтесь к курсу и начните зарабатывать на криптовалютах уже сегодня</p>
+            <div class="price-old">₽250.000</div>
+            <div class="price-large">₽200.000</div>
+            <p class="price-desc">Полный доступ ко всем модулям и материалам курса</p>
+            <a href="https://t.me/vinogradov_m?text=Хочу%20на%20обучение" class="btn btn-primary" target="_blank">Присоединиться к курсу</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 ИП Виноградов Михаил ИНН 540552733662 ОГРНИП 325547600183512. Все права защищены.</p>
+            <p>Контакты: <a href="https://t.me/vinogradov_m" target="_blank" style="color: #38bdf8; text-decoration: none; font-weight: 600;">@vinogradov_m</a> | Email: mikhail.vintrade@gmail.com</p>
+        </div>
+    </footer>
+
+    <script>
+        function scrollTo(id) {
+            const element = document.getElementById(id);
+            element.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
